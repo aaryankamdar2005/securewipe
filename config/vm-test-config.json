@@ -1,0 +1,87 @@
+{
+  "vm_testing": {
+    "enabled": true,
+    "safety_checks": {
+      "max_drive_size_gb": 10,
+      "require_vm_confirmation": true,
+      "block_system_partitions": true,
+      "verify_unmounted": true
+    },
+    "supported_hypervisors": [
+      {
+        "name": "VMware Workstation",
+        "detection_method": "dmidecode_check",
+        "indicators": ["vmware", "vmware-vmx"],
+        "safe_operations": ["dd", "loop_device", "file_overwrite"]
+      },
+      {
+        "name": "VirtualBox",
+        "detection_method": "lspci_check", 
+        "indicators": ["virtualbox", "vbox"],
+        "safe_operations": ["dd", "loop_device", "file_overwrite"]
+      },
+      {
+        "name": "QEMU/KVM",
+        "detection_method": "cpu_model_check",
+        "indicators": ["qemu", "kvm"],
+        "safe_operations": ["dd", "loop_device", "file_overwrite"]
+      },
+      {
+        "name": "Docker",
+        "detection_method": "cgroup_check",
+        "indicators": ["docker", "container"],
+        "safe_operations": ["file_overwrite", "memory_test"]
+      }
+    ],
+    "test_scenarios": [
+      {
+        "name": "Basic File Overwrite",
+        "description": "Create test file and overwrite with zeros",
+        "safety_level": "maximum",
+        "steps": [
+          "create_test_file",
+          "write_sensitive_data", 
+          "overwrite_with_zeros",
+          "verify_destruction"
+        ]
+      },
+      {
+        "name": "Loop Device Wipe",
+        "description": "Create loop device and perform block-level wipe",
+        "safety_level": "high",
+        "steps": [
+          "create_loop_device",
+          "write_test_pattern",
+          "block_level_wipe", 
+          "verify_erasure"
+        ]
+      },
+      {
+        "name": "Encrypted Volume Test",
+        "description": "Test crypto erase simulation on encrypted volume",
+        "safety_level": "high",
+        "steps": [
+          "create_encrypted_volume",
+          "mount_with_key",
+          "write_test_data",
+          "destroy_key",
+          "verify_inaccessible"
+        ]
+      }
+    ]
+  },
+  "simulation_config": {
+    "realistic_timing": true,
+    "progress_updates": {
+      "interval_ms": 1500,
+      "phases": ["init", "pre_check", "wipe", "verify", "complete"],
+      "random_delays": true
+    },
+    "smart_data_simulation": {
+      "temperature_range": [30, 55],
+      "power_hours_range": [100, 50000],
+      "health_status_options": ["PASSED", "CAUTION"],
+      "update_during_wipe": true
+    }
+  }
+}

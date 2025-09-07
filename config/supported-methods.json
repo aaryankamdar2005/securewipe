@@ -1,0 +1,170 @@
+{
+  "wipe_methods": [
+    {
+      "id": "nvme_sanitize_crypto",
+      "name": "NVMe Sanitize Crypto Erase",
+      "category": "Purge",
+      "compatible_types": ["NVMe", "NVMe_Enterprise", "NVMe_Consumer"],
+      "description": "Cryptographic erasure by changing internal encryption keys",
+      "commands": [
+        "nvme id-ctrl {device} | grep sanitize",
+        "nvme sanitize {device} --sanact=1 --owpass=0",
+        "nvme sanitize-log {device}"
+      ],
+      "verification_methods": ["sanitize_log", "smart_data", "nvme_status"],
+      "estimated_effectiveness": "100%",
+      "time_complexity": "O(1) - Independent of drive size",
+      "simulation_supported": true,
+      "enterprise_grade": true
+    },
+    {
+      "id": "nvme_sanitize_block", 
+      "name": "NVMe Sanitize Block Erase",
+      "category": "Purge",
+      "compatible_types": ["NVMe", "NVMe_Enterprise"],
+      "description": "Physical block erasure of all user data",
+      "commands": [
+        "nvme sanitize {device} --sanact=2",
+        "nvme sanitize-log {device}"
+      ],
+      "verification_methods": ["sanitize_log", "block_verification"],
+      "estimated_effectiveness": "100%",
+      "time_complexity": "O(n) - Proportional to drive size",
+      "simulation_supported": true,
+      "enterprise_grade": true
+    },
+    {
+      "id": "nvme_format_secure",
+      "name": "NVMe Secure Format",
+      "category": "Purge",
+      "compatible_types": ["NVMe", "NVMe_Consumer"],
+      "description": "Secure format with cryptographic erasure",
+      "commands": [
+        "nvme format {device} --ses=1 --reset"
+      ],
+      "verification_methods": ["format_status", "namespace_verification"], 
+      "estimated_effectiveness": "99.9%",
+      "time_complexity": "O(log n) - Logarithmic with drive size",
+      "simulation_supported": true,
+      "consumer_friendly": true
+    },
+    {
+      "id": "ata_secure_erase_enhanced",
+      "name": "ATA Security Enhanced Erase", 
+      "category": "Purge",
+      "compatible_types": ["SATA_HDD", "SATA_SSD", "IDE"],
+      "description": "Enhanced secure erase including spare sectors",
+      "commands": [
+        "hdparm -N {device}",
+        "hdparm --dco-restore {device}",
+        "hdparm --user-master u --security-set-pass temp {device}",
+        "hdparm --user-master u --security-erase-enhanced temp {device}"
+      ],
+      "verification_methods": ["hpa_dco_clear", "security_status", "identify_verify"],
+      "estimated_effectiveness": "100%", 
+      "time_complexity": "O(n) - Linear with drive size",
+      "simulation_supported": true,
+      "legacy_compatible": true
+    },
+    {
+      "id": "ata_secure_erase",
+      "name": "ATA Security Erase",
+      "category": "Purge", 
+      "compatible_types": ["SATA_HDD", "SATA_SSD", "IDE"],
+      "description": "Standard ATA secure erase command",
+      "commands": [
+        "hdparm --user-master u --security-set-pass temp {device}",
+        "hdparm --user-master u --security-erase temp {device}"
+      ],
+      "verification_methods": ["security_status", "ready_status"],
+      "estimated_effectiveness": "99.9%",
+      "time_complexity": "O(n) - Linear with drive size",
+      "simulation_supported": true,
+      "widely_supported": true
+    },
+    {
+      "id": "scsi_sanitize_crypto",
+      "name": "SCSI Sanitize Cryptographic Erase",
+      "category": "Purge",
+      "compatible_types": ["SCSI", "SAS", "Enterprise_SAS"],
+      "description": "SCSI sanitize with cryptographic method",
+      "commands": [
+        "sg_sanitize --crypto {device}",
+        "sg_sanitize --status {device}"
+      ],
+      "verification_methods": ["sanitize_status", "scsi_logs"],
+      "estimated_effectiveness": "100%",
+      "time_complexity": "O(1) - Independent of drive size",
+      "simulation_supported": true,
+      "enterprise_grade": true
+    },
+    {
+      "id": "android_fbe_crypto_destroy",
+      "name": "Android FBE Key Destruction",
+      "category": "Clear",
+      "compatible_types": ["UFS", "eMMC", "Android_Storage"],
+      "description": "Factory reset with file-based encryption key destruction",
+      "commands": [
+        "vdc cryptfs enablecrypto",
+        "recovery --wipe_data --wipe_cache",
+        "blkdiscard /dev/block/by-name/userdata"
+      ],
+      "verification_methods": ["fbe_key_destroyed", "factory_reset_verify", "partition_clear"],
+      "estimated_effectiveness": "95%",
+      "time_complexity": "O(1) - Key destruction only",
+      "simulation_supported": true,
+      "mobile_optimized": true,
+      "note": "Effectiveness depends on proper FBE implementation and hardware support"
+    },
+    {
+      "id": "vm_safe_overwrite",
+      "name": "VM Safe Data Overwrite",
+      "category": "Clear",
+      "compatible_types": ["VM_LOOP", "VM_FILE", "Test_Device"],
+      "description": "Safe overwrite for VM testing environments",
+      "commands": [
+        "dd if=/dev/zero of={device} bs=1M status=progress",
+        "sync && echo 3 > /proc/sys/vm/drop_caches"
+      ],
+      "verification_methods": ["zero_verify", "file_system_check"],
+      "estimated_effectiveness": "100% (for test data)",
+      "time_complexity": "O(n) - Linear with file size",
+      "simulation_supported": true,
+      "vm_only": true,
+      "safe_for_demo": true
+    },
+    {
+      "id": "nist_overwrite_3pass",
+      "name": "NIST 800-88 Three-Pass Overwrite",
+      "category": "Clear",
+      "compatible_types": ["SATA_HDD", "IDE_HDD"],
+      "description": "Traditional three-pass overwrite (not recommended for SSDs)",
+      "commands": [
+        "dd if=/dev/urandom of={device} bs=1M status=progress",
+        "dd if=/dev/zero of={device} bs=1M status=progress", 
+        "dd if=/dev/urandom of={device} bs=1M status=progress"
+      ],
+      "verification_methods": ["random_sector_check", "pattern_verification"],
+      "estimated_effectiveness": "99%",
+      "time_complexity": "O(3n) - Three passes over drive",
+      "simulation_supported": true,
+      "legacy_method": true,
+      "note": "Not recommended for flash memory devices"
+    }
+  ],
+  "method_selection_rules": {
+    "auto_selection": {
+      "NVMe": "nvme_sanitize_crypto",
+      "SATA_SSD": "ata_secure_erase_enhanced", 
+      "SATA_HDD": "ata_secure_erase_enhanced",
+      "UFS": "android_fbe_crypto_destroy",
+      "VM_DEVICE": "vm_safe_overwrite"
+    },
+    "fallback_chain": [
+      "hardware_sanitize",
+      "secure_erase", 
+      "overwrite",
+      "vm_safe"
+    ]
+  }
+}

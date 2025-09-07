@@ -1,0 +1,52 @@
+[2025-09-07 12:46:42] [SIH-SecureWipe] ERROR: Wipe start failed: Drive sim_nvme0n1 not found
+Error: Drive sim_nvme0n1 not found
+    at SafeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:109:19)
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:31:46
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:295:15
+    at processParams (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:582:12)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:291:5)
+[2025-09-07 12:50:32] [SIH-SecureWipe] ERROR: Wipe start failed: Drive sim_nvme0n1 not found
+Error: Drive sim_nvme0n1 not found
+    at SafeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:109:19)
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:31:46
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:295:15
+    at processParams (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:582:12)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:291:5)
+[2025-09-07 18:52:25] [SIH-SecureWipe] ERROR: Wipe start failed: Safety validation failed: Drive path C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd is forbidden for safety
+Error: Safety validation failed: Drive path C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd is forbidden for safety
+    at RealTimeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:114:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\DELL\Desktop\securewipe\routes\wipe.js:98:29
+[2025-09-07 19:02:07] [SIH-SecureWipe] ERROR: Dummy drive detection failed: this.formatBytes is not a function
+TypeError: this.formatBytes is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:82:36
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:80:47
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:75:39
+[2025-09-07 19:02:15] [SIH-SecureWipe] ERROR: Dummy drive detection failed: this.formatBytes is not a function
+TypeError: this.formatBytes is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:82:36
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:80:47
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:75:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2025-09-07 19:14:49] [SIH-SecureWipe] ERROR: Wipe start failed: this.getSafetyNotice is not a function
+TypeError: this.getSafetyNotice is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:126:33
+[2025-09-07 22:24:16] [SIH-SecureWipe] ERROR: Wipe start failed: Safety validation failed: Drive path /dev/null contains forbidden system path
+Error: Safety validation failed: Drive path /dev/null contains forbidden system path
+    at RealTimeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:114:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\DELL\Desktop\securewipe\routes\wipe.js:118:29

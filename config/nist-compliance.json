@@ -1,0 +1,96 @@
+{
+  "nist_sp_800_88_r1": {
+    "version": "Revision 1",
+    "publication_date": "2014-12",
+    "categories": {
+      "Clear": {
+        "description": "Logical techniques to sanitize data in all user-addressable storage locations",
+        "security_level": "Protects against simple non-invasive data recovery techniques",
+        "typical_methods": ["overwrite", "block_erase", "crypto_erase"],
+        "verification": "logical",
+        "suitable_for": ["non-classified", "internal_use"]
+      },
+      "Purge": {
+        "description": "Physical or logical techniques that render Target Data recovery infeasible using state of the art laboratory techniques",
+        "security_level": "Protects against state of the art laboratory techniques",  
+        "typical_methods": ["secure_erase", "sanitize", "enhanced_erase"],
+        "verification": "cryptographic_or_physical",
+        "suitable_for": ["classified", "sensitive", "public"]
+      },
+      "Destroy": {
+        "description": "Physical destruction of the media",
+        "security_level": "Complete elimination of data recovery possibility",
+        "typical_methods": ["shred", "incinerate", "pulverize"],
+        "verification": "visual_confirmation",
+        "suitable_for": ["top_secret", "beyond_repair"]
+      }
+    },
+    "media_types": {
+      "magnetic_media": {
+        "hdd_traditional": {
+          "clear_methods": ["overwrite_single_pass"],
+          "purge_methods": ["secure_erase", "degauss"],
+          "destroy_methods": ["shred", "incinerate"]
+        },
+        "hdd_high_density": {
+          "clear_methods": ["overwrite_multiple_pass"],
+          "purge_methods": ["secure_erase_enhanced", "degauss"],
+          "destroy_methods": ["shred", "incinerate"]
+        }
+      },
+      "flash_memory": {
+        "ssd_sata": {
+          "clear_methods": ["crypto_erase", "block_erase"],
+          "purge_methods": ["secure_erase", "sanitize"],
+          "destroy_methods": ["shred", "incinerate"]
+        },
+        "ssd_nvme": {
+          "clear_methods": ["format_secure"],
+          "purge_methods": ["sanitize_crypto", "sanitize_block"],
+          "destroy_methods": ["shred", "incinerate"]  
+        },
+        "mobile_flash": {
+          "clear_methods": ["factory_reset_fbe"],
+          "purge_methods": ["secure_format"],
+          "destroy_methods": ["physical_destruction"]
+        }
+      }
+    },
+    "verification_requirements": {
+      "Clear": {
+        "minimum": "logical_verification",
+        "recommended": "sample_verification", 
+        "methods": ["read_verify", "pattern_check"]
+      },
+      "Purge": {
+        "minimum": "cryptographic_verification",
+        "recommended": "hardware_attestation",
+        "methods": ["sanitize_log", "secure_erase_status", "smart_data"]
+      }
+    }
+  },
+  "implementation_mapping": {
+    "nvme_sanitize_crypto": {
+      "nist_category": "Purge",
+      "media_type": "flash_memory.ssd_nvme",
+      "command": "NVMe Admin Command - Sanitize",
+      "verification": ["sanitize_log", "nvme_status"],
+      "effectiveness": "99.99%"
+    },
+    "ata_secure_erase_enhanced": {
+      "nist_category": "Purge", 
+      "media_type": "magnetic_media.hdd_traditional",
+      "command": "ATA Security Feature Set - Enhanced Erase",
+      "verification": ["hpa_dco_clear", "security_status"],
+      "effectiveness": "99.99%"
+    },
+    "android_fbe_crypto_destroy": {
+      "nist_category": "Clear",
+      "media_type": "flash_memory.mobile_flash", 
+      "command": "Android Factory Reset + FBE Key Destruction",
+      "verification": ["fbe_status", "factory_reset_complete"],
+      "effectiveness": "95%",
+      "note": "Effectiveness depends on proper FBE implementation"
+    }
+  }
+}

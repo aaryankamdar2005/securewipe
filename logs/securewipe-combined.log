@@ -1,0 +1,537 @@
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 12:30:08] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - SIMULATION MODE ONLY
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: 🔐 Generated new Ed25519 keypair for SIH demo
+[2025-09-07 12:30:09] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 12:36:19] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - SIMULATION MODE ONLY
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 12:36:20] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 12:36:24] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:36:26] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:36:26] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:36:26] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:38:03] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:38:05] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:38:05] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:38:05] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 12:39:09] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - SIMULATION MODE ONLY
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 12:39:10] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 12:39:19] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:19] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:20] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:21] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:39:21] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:39:21] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 12:39:40] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - SIMULATION MODE ONLY
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 12:39:41] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 12:39:45] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:46] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:47] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 12:39:48] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:39:48] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:39:48] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:43:44] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:43:44] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:43:44] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:46:42] [SIH-SecureWipe] INFO: Wipe start requested - Drive: sim_nvme0n1, Method: auto
+[2025-09-07 12:46:42] [SIH-SecureWipe] ERROR: Wipe start failed: Drive sim_nvme0n1 not found
+Error: Drive sim_nvme0n1 not found
+    at SafeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:109:19)
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:31:46
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:295:15
+    at processParams (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:582:12)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:291:5)
+[2025-09-07 12:48:59] [SIH-SecureWipe] INFO: Drive detection requested - Mode: simulation
+[2025-09-07 12:48:59] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 12:48:59] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 12:50:32] [SIH-SecureWipe] INFO: Wipe start requested - Drive: sim_nvme0n1, Method: auto
+[2025-09-07 12:50:32] [SIH-SecureWipe] ERROR: Wipe start failed: Drive sim_nvme0n1 not found
+Error: Drive sim_nvme0n1 not found
+    at SafeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:109:19)
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:31:46
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\DELL\Desktop\securewipe\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:295:15
+    at processParams (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:582:12)
+    at next (C:\Users\DELL\Desktop\securewipe\node_modules\router\index.js:291:5)
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - SIMULATION MODE ONLY
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 13:03:17] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 13:03:18] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 13:03:18] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 13:03:18] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: Wipe start requested - Drive: sim_nvme0n1, Method: auto
+[2025-09-07 13:03:22] [SIH-SecureWipe] WARN: ⚠️ No drives cached - need to run detection first
+[2025-09-07 13:03:22] [SIH-SecureWipe] WARN: 🔍 Drive sim_nvme0n1 not in cache, running fresh detection
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: 🔍 Fresh detection requested for drive: sim_nvme0n1
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: 🔒 Cached 3 drives for wipe engine access
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: 🔍 Found drive via fresh detection: sim_nvme0n1 -> Samsung SSD 970 EVO Plus (SIMULATION)
+[2025-09-07 13:03:22] [SIH-SecureWipe] INFO: 🔒 Starting SAFE wipe simulation: 4e8bf844-afff-428f-ad50-d4836c1daecb on drive Samsung SSD 970 EVO Plus (SIMULATION)
+[2025-09-07 13:03:23] [SIH-SecureWipe] INFO: 🔒 SAFE wipe started: 4e8bf844-afff-428f-ad50-d4836c1daecb using NVMe Sanitize Crypto Erase
+[2025-09-07 13:03:39] [SIH-SecureWipe] INFO: 🔒 Wipe 4e8bf844-afff-428f-ad50-d4836c1daecb phase: pre_checks
+[2025-09-07 13:04:02] [SIH-SecureWipe] INFO: 🔒 Wipe 4e8bf844-afff-428f-ad50-d4836c1daecb phase: main_wipe
+[2025-09-07 13:04:21] [SIH-SecureWipe] INFO: 🔒 Wipe 4e8bf844-afff-428f-ad50-d4836c1daecb phase: verification
+[2025-09-07 13:04:42] [SIH-SecureWipe] INFO: 🔒 Wipe 4e8bf844-afff-428f-ad50-d4836c1daecb phase: certificate_prep
+[2025-09-07 13:05:05] [SIH-SecureWipe] INFO: 🔒 SAFE wipe simulation completed: 4e8bf844-afff-428f-ad50-d4836c1daecb
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🔒 VM Drive Detection initialized - SAFE MODE
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🔒 Safe Wipe Engine initialized - REALISTIC SIMULATION MODE
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 13:08:57] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: Wipe start requested - Drive: sim_nvme0n1, Method: auto
+[2025-09-07 13:09:07] [SIH-SecureWipe] WARN: ⚠️ No drives cached - need to run detection first
+[2025-09-07 13:09:07] [SIH-SecureWipe] WARN: 🔍 Drive sim_nvme0n1 not in cache, running fresh detection
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: 🔍 Fresh detection requested for drive: sim_nvme0n1
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: Detecting drives in simulation mode
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: 🔒 Loaded 3 simulation drives (100% SAFE)
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: 🔒 Cached 3 drives for wipe engine access
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: 🔍 Found drive via fresh detection: sim_nvme0n1 -> Samsung SSD 970 EVO Plus (SIMULATION)
+[2025-09-07 13:09:07] [SIH-SecureWipe] INFO: 🔒 Starting REALISTIC wipe simulation: 7a9b1b10-ba6d-43ab-8264-d6d5b389a999 on Samsung SSD 970 EVO Plus (SIMULATION)
+[2025-09-07 13:09:08] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme id-ctrl /dev/nvme0
+[2025-09-07 13:09:08] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme smart-log /dev/nvme0
+[2025-09-07 13:09:09] [SIH-SecureWipe] INFO: 🔒 Realistic wipe started: 7a9b1b10-ba6d-43ab-8264-d6d5b389a999 using NVMe Sanitize Crypto Erase
+[2025-09-07 13:09:10] [SIH-SecureWipe] INFO: ⏳ drive_identification - processing slower than expected
+[2025-09-07 13:09:11] [SIH-SecureWipe] INFO: ✅ Phase completed: drive_identification
+[2025-09-07 13:09:11] [SIH-SecureWipe] INFO: 🔄 Starting phase: security_freeze_check
+[2025-09-07 13:09:12] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme id-ctrl /dev/nvme0 | grep -i sanitize
+[2025-09-07 13:09:16] [SIH-SecureWipe] INFO: ⏸️ security_freeze_check - brief pause in operation
+[2025-09-07 13:09:16] [SIH-SecureWipe] INFO: ✅ Phase completed: security_freeze_check
+[2025-09-07 13:09:16] [SIH-SecureWipe] INFO: 🔄 Starting phase: sanitize_start
+[2025-09-07 13:09:16] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme sanitize /dev/nvme0 --sanact=1 --owpass=0
+[2025-09-07 13:09:20] [SIH-SecureWipe] INFO: ⏸️ sanitize_start - brief pause in operation
+[2025-09-07 13:09:22] [SIH-SecureWipe] INFO: ⏸️ sanitize_start - brief pause in operation
+[2025-09-07 13:09:30] [SIH-SecureWipe] INFO: ⏸️ sanitize_start - brief pause in operation
+[2025-09-07 13:09:31] [SIH-SecureWipe] INFO: ⏳ sanitize_start - processing slower than expected
+[2025-09-07 13:09:42] [SIH-SecureWipe] INFO: ⏳ sanitize_start - processing slower than expected
+[2025-09-07 13:09:51] [SIH-SecureWipe] INFO: ✅ Phase completed: sanitize_start
+[2025-09-07 13:09:51] [SIH-SecureWipe] INFO: 🔄 Starting phase: progress_monitoring
+[2025-09-07 13:09:51] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme sanitize-log /dev/nvme0
+[2025-09-07 13:10:01] [SIH-SecureWipe] INFO: ✅ Phase completed: progress_monitoring
+[2025-09-07 13:10:01] [SIH-SecureWipe] INFO: 🔄 Starting phase: verification
+[2025-09-07 13:10:02] [SIH-SecureWipe] INFO: 🔧 Executing command: nvme smart-log /dev/nvme0
+[2025-09-07 13:10:03] [SIH-SecureWipe] INFO: 🔧 Executing command: dd if=/dev/nvme0 bs=4096 count=1000 | hexdump
+[2025-09-07 13:10:04] [SIH-SecureWipe] INFO: ⏳ verification - processing slower than expected
+[2025-09-07 13:10:07] [SIH-SecureWipe] INFO: ⏳ verification - processing slower than expected
+[2025-09-07 13:10:08] [SIH-SecureWipe] INFO: 🔒 Realistic wipe simulation completed: 7a9b1b10-ba6d-43ab-8264-d6d5b389a999
+[2025-09-07 15:09:01] [SIH-SecureWipe] INFO: Certificate generation requested for wipe: 7a9b1b10-ba6d-43ab-8264-d6d5b389a999
+[2025-09-07 15:09:01] [SIH-SecureWipe] INFO: Privacy Service initialized with hash-based identifier protection
+[2025-09-07 15:09:01] [SIH-SecureWipe] INFO: 📜 Generated SIH certificate: 783b7147-9b38-42c8-9468-38782739bb2a
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 18:46:36] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 18:47:12] [SIH-SecureWipe] INFO: Drive detection requested: mode=auto, include_real=true, include_dummy=true
+[2025-09-07 18:47:12] [SIH-SecureWipe] INFO: Detecting drives in auto mode on win32
+[2025-09-07 18:47:12] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 18:47:12] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with real files
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Found 0 safe Windows USB drives
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Loaded 2 simulation drives
+[2025-09-07 18:47:13] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 5
+[2025-09-07 18:52:25] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 18:52:25] [SIH-SecureWipe] INFO: Wipe requested: dummy_enterprise_ssd (DUMMY)
+[2025-09-07 18:52:25] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 18:52:25] [SIH-SecureWipe] ERROR: Wipe start failed: Safety validation failed: Drive path C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd is forbidden for safety
+Error: Safety validation failed: Drive path C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd is forbidden for safety
+    at RealTimeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:114:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\DELL\Desktop\securewipe\routes\wipe.js:98:29
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: 🔒 Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: 🔒 Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: 🔒 Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: 🔒 Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 18:55:34] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 18:55:35] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 18:55:39] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> NOT_FOUND
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: Drive detection requested: mode=auto, include_real=true, include_dummy=true
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: Detecting drives in auto mode on win32
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 18:58:05] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with real files
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Found 0 safe Windows USB drives
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Loaded 2 simulation drives
+[2025-09-07 18:58:06] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 5
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 19:00:52] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: Detecting drives in dummy-only mode on win32
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_enterprise_ssd
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_consumer_hdd
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_consumer_hdd
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_usb_drive
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_usb_drive
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with verified directories
+[2025-09-07 19:02:07] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 3
+[2025-09-07 19:02:07] [SIH-SecureWipe] ERROR: Dummy drive detection failed: this.formatBytes is not a function
+TypeError: this.formatBytes is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:82:36
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:80:47
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:75:39
+[2025-09-07 19:02:15] [SIH-SecureWipe] INFO: Detecting drives in dummy-only mode on win32
+[2025-09-07 19:02:15] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with verified directories
+[2025-09-07 19:02:15] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 3
+[2025-09-07 19:02:15] [SIH-SecureWipe] ERROR: Dummy drive detection failed: this.formatBytes is not a function
+TypeError: this.formatBytes is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:82:36
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:80:47
+    at Array.map (<anonymous>)
+    at C:\Users\DELL\Desktop\securewipe\routes\drives.js:75:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: 🔒 Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: 🔒 Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: 🔒 Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 19:06:16] [SIH-SecureWipe] INFO: 🔒 Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 19:06:17] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: Detecting drives in dummy-only mode on win32
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_enterprise_ssd
+[2025-09-07 19:06:20] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_consumer_hdd
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_consumer_hdd
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_usb_drive
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_usb_drive
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with verified directories
+[2025-09-07 19:06:21] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 3
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: Wipe requested: dummy_enterprise_ssd (DUMMY)
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: ✅ Dummy drive path validated as safe: C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: ✅ Safety validation passed for drive: dummy_enterprise_ssd
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔒 Starting REAL DUMMY wipe: 0ca716b2-434f-4f2f-8b2f-35ea3a6cf1b5
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔒 Starting REAL DUMMY wipe on dummy_enterprise_ssd - ACTUAL FILE OPERATIONS
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔒 Mounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔒 Starting REAL dummy wipe: dummy_enterprise_ssd using multi_pass
+[2025-09-07 19:14:35] [SIH-SecureWipe] INFO: 🔒 Executing pass_1_zeros on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:14:40] [SIH-SecureWipe] INFO: 🔒 Executing pass_2_ones on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:14:44] [SIH-SecureWipe] INFO: 🔒 Executing pass_3_random on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:14:49] [SIH-SecureWipe] INFO: 🔒 Completed REAL dummy wipe: dummy_enterprise_ssd in 14.40s
+[2025-09-07 19:14:49] [SIH-SecureWipe] INFO: 🔒 Unmounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:14:49] [SIH-SecureWipe] INFO: 🔒 REAL dummy wipe completed: 0ca716b2-434f-4f2f-8b2f-35ea3a6cf1b5 - 5 files processed
+[2025-09-07 19:14:49] [SIH-SecureWipe] ERROR: Wipe start failed: this.getSafetyNotice is not a function
+TypeError: this.getSafetyNotice is not a function
+    at C:\Users\DELL\Desktop\securewipe\routes\wipe.js:126:33
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: 🔒 Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: 🔒 Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: 🔒 Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 19:18:20] [SIH-SecureWipe] INFO: 🔒 Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: 🔒 Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: 🚀 SecureWipe SIH Backend running on port 3000
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: 📊 Dashboard: http://localhost:3000/dashboard
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: 🔒 SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: 🔐 Loaded existing Ed25519 keypair
+[2025-09-07 19:18:21] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 19:18:25] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> NOT_FOUND
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: Detecting drives in dummy-only mode on win32
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_enterprise_ssd
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_consumer_hdd
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_consumer_hdd
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔧 Creating missing dummy drive: dummy_usb_drive
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: ✅ Created dummy drive with real files: dummy_usb_drive
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Found 3 dummy drives with verified directories
+[2025-09-07 19:18:34] [SIH-SecureWipe] INFO: 🔒 Total drives detected: 3
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: Wipe requested: dummy_enterprise_ssd (DUMMY)
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔍 Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: ✅ Dummy drive path validated as safe: C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: ✅ Safety validation passed for drive: dummy_enterprise_ssd
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔒 Starting REAL DUMMY wipe: ede3f344-5f91-42b2-9a6f-0a2822c73a40
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔒 Starting REAL DUMMY wipe on dummy_enterprise_ssd - ACTUAL FILE OPERATIONS
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔒 Mounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔒 Starting REAL dummy wipe: dummy_enterprise_ssd using multi_pass
+[2025-09-07 19:18:55] [SIH-SecureWipe] INFO: 🔒 Executing pass_1_zeros on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:19:00] [SIH-SecureWipe] INFO: 🔒 Executing pass_2_ones on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:19:05] [SIH-SecureWipe] INFO: 🔒 Executing pass_3_random on dummy drive dummy_enterprise_ssd
+[2025-09-07 19:19:09] [SIH-SecureWipe] INFO: 🔒 Completed REAL dummy wipe: dummy_enterprise_ssd in 14.43s
+[2025-09-07 19:19:09] [SIH-SecureWipe] INFO: 🔒 Unmounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 19:19:09] [SIH-SecureWipe] INFO: 🔒 REAL dummy wipe completed: ede3f344-5f91-42b2-9a6f-0a2822c73a40 - 5 files processed
+[2025-09-07 19:23:31] [SIH-SecureWipe] INFO: Certificate generation requested for wipe: ede3f344-5f91-42b2-9a6f-0a2822c73a40
+[2025-09-07 19:23:31] [SIH-SecureWipe] INFO: Privacy Service initialized with hash-based identifier protection
+[2025-09-07 19:23:32] [SIH-SecureWipe] INFO: 📜 Generated SIH certificate: 62004013-f277-45da-87d4-38f7579981b6
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:  Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:  Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:  Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 19:43:42] [SIH-SecureWipe] INFO:  Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO:  Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO:  SecureWipe SIH Backend running on port 3000
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO:  Dashboard: http://localhost:3000/dashboard
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO:  SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO:  Loaded existing Ed25519 keypair
+[2025-09-07 19:43:43] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 19:44:57] [SIH-SecureWipe] INFO:  Drive lookup: dummy_enterprise_ssd -> NOT_FOUND
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:   SecureWipe SIH 2025 Backend Logger
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:   Team: CodeCrafters
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:   PS: SIH25070 - Secure Data Wiping
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:   Mode: SAFE DEMONSTRATION
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO: =====================================
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:  Dummy drives directory: C:\Users\DELL\Desktop\securewipe\dummy-drives
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:  Dummy Drive Manager initialized - REAL FILE OPERATIONS
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:  Safe Drive Detection initialized - REAL + DUMMY + SIMULATION
+[2025-09-07 22:20:52] [SIH-SecureWipe] INFO:  Real-Time Wipe Engine initialized - REAL PROGRESS TRACKING
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO:  Certificate Service initialized - REAL CRYPTO ENABLED
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO: Transparency Log initialized
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO:  SecureWipe SIH Backend running on port 3000
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO:  Dashboard: http://localhost:3000/dashboard
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO:  SAFETY: Simulation mode enabled - no real drives accessed
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO: VM test directory initialized
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO:  Loaded existing Ed25519 keypair
+[2025-09-07 22:20:53] [SIH-SecureWipe] INFO: Loaded transparency log with 1 entries
+[2025-09-07 22:20:58] [SIH-SecureWipe] INFO: WebSocket client connected
+[2025-09-07 22:20:59] [SIH-SecureWipe] INFO: Drive detection requested: mode=simulation, include_real=true, include_dummy=true
+[2025-09-07 22:20:59] [SIH-SecureWipe] INFO: Detecting drives in simulation mode on win32
+[2025-09-07 22:20:59] [SIH-SecureWipe] INFO:  Loaded 2 simulation drives
+[2025-09-07 22:20:59] [SIH-SecureWipe] INFO:  Total drives detected: 2
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO: Drive detection requested: mode=vm-safe, include_real=true, include_dummy=true
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO: Detecting drives in vm-safe mode on win32
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Creating missing dummy drive: dummy_enterprise_ssd
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Populated dummy drive dummy_enterprise_ssd with 5 files (20.44 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Created dummy drive: dummy_enterprise_ssd (500 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO: Created dummy drive with real files: dummy_enterprise_ssd
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Creating missing dummy drive: dummy_consumer_hdd
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Populated dummy drive dummy_consumer_hdd with 5 files (20.44 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Created dummy drive: dummy_consumer_hdd (300 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO: Created dummy drive with real files: dummy_consumer_hdd
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Creating missing dummy drive: dummy_usb_drive
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Populated dummy drive dummy_usb_drive with 5 files (20.44 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Created dummy drive: dummy_usb_drive (100 MB)
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO: Created dummy drive with real files: dummy_usb_drive
+[2025-09-07 22:21:07] [SIH-SecureWipe] INFO:  Found 3 dummy drives with verified directories
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Found 0 safe Windows USB drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Loaded 2 simulation drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Total drives detected: 5
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO: Drive detection requested: mode=vm-safe, include_real=true, include_dummy=true
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO: Detecting drives in vm-safe mode on win32
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Found 3 dummy drives with verified directories
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Found 0 safe Windows USB drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Loaded 2 simulation drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Total drives detected: 5
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO: Drive detection requested: mode=vm-safe, include_real=true, include_dummy=true
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO: Detecting drives in vm-safe mode on win32
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Found 3 dummy drives with verified directories
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Found 0 safe Windows USB drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Loaded 2 simulation drives
+[2025-09-07 22:21:08] [SIH-SecureWipe] INFO:  Total drives detected: 5
+[2025-09-07 22:21:51] [SIH-SecureWipe] INFO:  Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 22:22:07] [SIH-SecureWipe] INFO:  Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 22:24:16] [SIH-SecureWipe] INFO:  Drive lookup: sim_sda -> FOUND
+[2025-09-07 22:24:16] [SIH-SecureWipe] INFO: Wipe requested: sim_sda (SIMULATION)
+[2025-09-07 22:24:16] [SIH-SecureWipe] INFO:  Drive lookup: sim_sda -> FOUND
+[2025-09-07 22:24:16] [SIH-SecureWipe] ERROR: Wipe start failed: Safety validation failed: Drive path /dev/null contains forbidden system path
+Error: Safety validation failed: Drive path /dev/null contains forbidden system path
+    at RealTimeWipeEngine.startWipe (C:\Users\DELL\Desktop\securewipe\services\wipeEngine.js:114:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\DELL\Desktop\securewipe\routes\wipe.js:118:29
+[2025-09-07 22:24:29] [SIH-SecureWipe] INFO:  Drive lookup: dummy_usb_drive -> FOUND
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO: Wipe requested: dummy_enterprise_ssd (DUMMY)
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Drive lookup: dummy_enterprise_ssd -> FOUND
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO: Dummy drive path validated as safe: C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_enterprise_ssd
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Safety validation passed for drive: dummy_enterprise_ssd
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Starting REAL DUMMY wipe: eff0c654-d2dc-45e9-be32-fb9c000b3a59
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Starting REAL DUMMY wipe on dummy_enterprise_ssd - ACTUAL FILE OPERATIONS
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Mounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Starting REAL dummy wipe: dummy_enterprise_ssd using multi_pass
+[2025-09-07 22:51:46] [SIH-SecureWipe] INFO:  Executing pass_1_zeros on dummy drive dummy_enterprise_ssd
+[2025-09-07 22:51:50] [SIH-SecureWipe] INFO:  Executing pass_2_ones on dummy drive dummy_enterprise_ssd
+[2025-09-07 22:51:56] [SIH-SecureWipe] INFO:  Executing pass_3_random on dummy drive dummy_enterprise_ssd
+[2025-09-07 22:52:00] [SIH-SecureWipe] INFO:  Completed REAL dummy wipe: dummy_enterprise_ssd in 14.63s
+[2025-09-07 22:52:00] [SIH-SecureWipe] INFO:  Unmounted dummy drive: dummy_enterprise_ssd
+[2025-09-07 22:52:00] [SIH-SecureWipe] INFO:  REAL dummy wipe completed: eff0c654-d2dc-45e9-be32-fb9c000b3a59 - 5 files processed
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Drive lookup: dummy_consumer_hdd -> FOUND
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO: Wipe requested: dummy_consumer_hdd (DUMMY)
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Drive lookup: dummy_consumer_hdd -> FOUND
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO: Dummy drive path validated as safe: C:\Users\DELL\Desktop\securewipe\dummy-drives\dummy_consumer_hdd
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Safety validation passed for drive: dummy_consumer_hdd
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Starting REAL DUMMY wipe: 28ba60bd-97f3-484d-a502-2c642f63c19d
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Starting REAL DUMMY wipe on dummy_consumer_hdd - ACTUAL FILE OPERATIONS
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Mounted dummy drive: dummy_consumer_hdd
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Starting REAL dummy wipe: dummy_consumer_hdd using multi_pass
+[2025-09-07 22:57:03] [SIH-SecureWipe] INFO:  Executing pass_1_zeros on dummy drive dummy_consumer_hdd
+[2025-09-07 22:57:07] [SIH-SecureWipe] INFO:  Executing pass_2_ones on dummy drive dummy_consumer_hdd
+[2025-09-07 22:57:12] [SIH-SecureWipe] INFO:  Executing pass_3_random on dummy drive dummy_consumer_hdd
+[2025-09-07 22:57:17] [SIH-SecureWipe] INFO:  Completed REAL dummy wipe: dummy_consumer_hdd in 14.00s
+[2025-09-07 22:57:17] [SIH-SecureWipe] INFO:  Unmounted dummy drive: dummy_consumer_hdd
+[2025-09-07 22:57:17] [SIH-SecureWipe] INFO:  REAL dummy wipe completed: 28ba60bd-97f3-484d-a502-2c642f63c19d - 5 files processed

@@ -1,0 +1,7 @@
+{
+  "private_key": "c5af3868b64808ab7c317d9bb5560ceade135f2d08c282d36c2fd946f662e47d61716700365194006f46c04ce5b024eea32e4390c6cabf9f137c5cb2dd59d911",
+  "public_key": "61716700365194006f46c04ce5b024eea32e4390c6cabf9f137c5cb2dd59d911",
+  "algorithm": "Ed25519",
+  "generated": "2025-09-07T07:00:09.158Z",
+  "purpose": "SIH 2025 SecureWipe Demo"
+}

@@ -1,0 +1,291 @@
+// data/initDatabase.js - Run this file to create the SQLite database
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const fs = require('fs');
+
+const dbPath = path.resolve(__dirname, './certificates.db');
+
+// Ensure data directory exists
+const dataDir = path.dirname(dbPath);
+if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+}
+
+// Create/connect to database
+const db = new sqlite3.Database(dbPath, (err) => {
+    if (err) {
+        console.error('Error opening database:', err.message);
+    } else {
+        console.log('Connected to SQLite database:', dbPath);
+    }
+});
+
+// Create tables
+const createTables = () => {
+    db.serialize(() => {
+        // Certificates table - stores certificate metadata and JSON data
+        db.run(`
+            CREATE TABLE IF NOT EXISTS certificates (
+                id TEXT PRIMARY KEY,
+                json_data TEXT NOT NULL,
+                pdf_path TEXT,
+                created_at TEXT DEFAULT (datetime('now')),
+                updated_at TEXT DEFAULT (datetime('now')),
+                operator TEXT DEFAULT 'system',
+                privacy_mode INTEGER DEFAULT 0,
+                device_model TEXT,
+                wipe_method TEXT,
+                nist_category TEXT,
+                file_size INTEGER,
+                cert_hash TEXT UNIQUE,
+                is_demo INTEGER DEFAULT 1,
+                CONSTRAINT valid_privacy_mode CHECK (privacy_mode IN (0, 1)),
+                CONSTRAINT valid_demo CHECK (is_demo IN (0, 1))
+            )
+        `, (err) => {
+            if (err) console.error('Error creating certificates table:', err);
+            else console.log('✅ Certificates table created/verified');
+        });
+
+        // Wipe sessions table - tracks wipe operations
+        db.run(`
+            CREATE TABLE IF NOT EXISTS wipe_sessions (
+                id TEXT PRIMARY KEY,
+                drive_id TEXT NOT NULL,
+                drive_model TEXT,
+                drive_size INTEGER,
+                method TEXT,
+                method_type TEXT,
+                status TEXT DEFAULT 'initializing',
+                progress INTEGER DEFAULT 0,
+                start_time TEXT DEFAULT (datetime('now')),
+                end_time TEXT,
+                estimated_duration INTEGER,
+                actual_duration INTEGER,
+                operator TEXT DEFAULT 'system',
+                privacy_mode INTEGER DEFAULT 0,
+                safety_mode INTEGER DEFAULT 1,
+                nist_category TEXT,
+                commands_executed TEXT, -- JSON array
+                verification_results TEXT, -- JSON object
+                error_message TEXT,
+                created_at TEXT DEFAULT (datetime('now')),
+                updated_at TEXT DEFAULT (datetime('now')),
+                CONSTRAINT valid_status CHECK (status IN ('initializing', 'running', 'verifying', 'completed', 'failed', 'stopped')),
+                CONSTRAINT valid_progress CHECK (progress >= 0 AND progress <= 100),
+                CONSTRAINT valid_privacy_mode CHECK (privacy_mode IN (0, 1)),
+                CONSTRAINT valid_safety_mode CHECK (safety_mode IN (0, 1))
+            )
+        `, (err) => {
+            if (err) console.error('Error creating wipe_sessions table:', err);
+            else console.log('✅ Wipe sessions table created/verified');
+        });
+
+        // Transparency log table - public audit trail
+        db.run(`
+            CREATE TABLE IF NOT EXISTS transparency_log (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                certificate_id TEXT NOT NULL,
+                cert_hash TEXT NOT NULL,
+                event TEXT NOT NULL DEFAULT 'CERTIFICATE_ADDED',
+                timestamp TEXT DEFAULT (datetime('now')),
+                device_type TEXT,
+                wipe_method TEXT,
+                nist_category TEXT,
+                country TEXT DEFAULT 'IN',
+                operator TEXT,
+                entry_hash TEXT UNIQUE,
+                merkle_parent TEXT,
+                merkle_root TEXT,
+                demo INTEGER DEFAULT 1,
+                details TEXT, -- JSON object for additional data
+                CONSTRAINT valid_event CHECK (event IN ('LOG_INITIALIZED', 'CERTIFICATE_ADDED', 'VERIFICATION_REQUESTED')),
+                CONSTRAINT valid_demo CHECK (demo IN (0, 1))
+            )
+        `, (err) => {
+            if (err) console.error('Error creating transparency_log table:', err);
+            else console.log('✅ Transparency log table created/verified');
+        });
+
+        // Statistics table - for dashboard metrics
+        db.run(`
+            CREATE TABLE IF NOT EXISTS statistics (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                metric_name TEXT UNIQUE NOT NULL,
+                metric_value TEXT NOT NULL,
+                last_updated TEXT DEFAULT (datetime('now')),
+                category TEXT DEFAULT 'general'
+            )
+        `, (err) => {
+            if (err) console.error('Error creating statistics table:', err);
+            else console.log('✅ Statistics table created/verified');
+        });
+
+        // Create indexes for better performance
+        db.run(`CREATE INDEX IF NOT EXISTS idx_certificates_created_at ON certificates(created_at DESC)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_certificates_demo ON certificates(is_demo)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_wipe_sessions_status ON wipe_sessions(status)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_transparency_log_cert_hash ON transparency_log(cert_hash)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_transparency_log_timestamp ON transparency_log(timestamp DESC)`);
+
+        console.log('✅ Database indexes created/verified');
+
+        // Insert initial statistics
+        const initialStats = [
+            ['total_certificates', '0', 'counters'],
+            ['total_wipes', '0', 'counters'],
+            ['data_erased_gb', '0', 'counters'],
+            ['last_certificate_id', '', 'metadata'],
+            ['system_initialized', new Date().toISOString(), 'metadata']
+        ];
+
+        initialStats.forEach(([name, value, category]) => {
+            db.run(`INSERT OR IGNORE INTO statistics (metric_name, metric_value, category) VALUES (?, ?, ?)`, 
+                   [name, value, category]);
+        });
+
+        console.log('✅ Initial statistics inserted');
+    });
+};
+
+// Database utility functions
+const dbUtils = {
+    // Insert a certificate
+    insertCertificate: (certificate, callback) => {
+        const sql = `INSERT INTO certificates 
+                    (id, json_data, pdf_path, operator, privacy_mode, device_model, wipe_method, nist_category, cert_hash, is_demo) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+        
+        const params = [
+            certificate.id,
+            JSON.stringify(certificate),
+            certificate.pdf_path || null,
+            certificate.wipe?.operator || 'system',
+            certificate.device?.privacy_mode ? 1 : 0,
+            certificate.device?.model,
+            certificate.wipe?.method?.name,
+            certificate.compliance?.category,
+            certificate.cert_hash,
+            certificate.sih_demo ? 1 : 0
+        ];
+
+        db.run(sql, params, callback);
+    },
+
+    // Get certificate by ID
+    getCertificate: (id, callback) => {
+        const sql = `SELECT * FROM certificates WHERE id = ?`;
+        db.get(sql, [id], callback);
+    },
+
+    // List certificates with pagination
+    listCertificates: (limit = 50, offset = 0, callback) => {
+        const sql = `SELECT id, device_model, wipe_method, nist_category, created_at, is_demo 
+                    FROM certificates 
+                    ORDER BY created_at DESC 
+                    LIMIT ? OFFSET ?`;
+        db.all(sql, [limit, offset], callback);
+    },
+
+    // Insert wipe session
+    insertWipeSession: (session, callback) => {
+        const sql = `INSERT INTO wipe_sessions 
+                    (id, drive_id, drive_model, method, status, operator, safety_mode, nist_category) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+        
+        const params = [
+            session.id,
+            session.drive_id,
+            session.drive_info?.model,
+            session.method?.name,
+            session.status,
+            session.operator,
+            session.safety_mode ? 1 : 0,
+            session.nist_category
+        ];
+
+        db.run(sql, params, callback);
+    },
+
+    // Update wipe session
+    updateWipeSession: (id, updates, callback) => {
+        const fields = Object.keys(updates).map(key => `${key} = ?`).join(', ');
+        const values = Object.values(updates);
+        values.push(id);
+
+        const sql = `UPDATE wipe_sessions SET ${fields}, updated_at = datetime('now') WHERE id = ?`;
+        db.run(sql, values, callback);
+    },
+
+    // Add to transparency log
+    addToTransparencyLog: (entry, callback) => {
+        const sql = `INSERT INTO transparency_log 
+                    (certificate_id, cert_hash, event, device_type, wipe_method, nist_category, operator, entry_hash, demo, details) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+        
+        const params = [
+            entry.certificate_id,
+            entry.cert_hash,
+            entry.event || 'CERTIFICATE_ADDED',
+            entry.device_type,
+            entry.wipe_method,
+            entry.nist_category,
+            entry.operator,
+            entry.entry_hash,
+            entry.demo ? 1 : 0,
+            entry.details ? JSON.stringify(entry.details) : null
+        ];
+
+        db.run(sql, params, callback);
+    },
+
+    // Get transparency log entries
+    getTransparencyLog: (limit = 100, offset = 0, callback) => {
+        const sql = `SELECT * FROM transparency_log ORDER BY timestamp DESC LIMIT ? OFFSET ?`;
+        db.all(sql, [limit, offset], callback);
+    },
+
+    // Update statistics
+    updateStatistic: (name, value, callback) => {
+        const sql = `INSERT OR REPLACE INTO statistics (metric_name, metric_value, last_updated) 
+                    VALUES (?, ?, datetime('now'))`;
+        db.run(sql, [name, value], callback);
+    },
+
+    // Get all statistics
+    getStatistics: (callback) => {
+        const sql = `SELECT metric_name, metric_value, last_updated, category FROM statistics`;
+        db.all(sql, callback);
+    },
+
+    // Close database connection
+    close: (callback) => {
+        db.close(callback);
+    }
+};
+
+// Initialize database
+createTables();
+
+// Export database and utility functions
+module.exports = {
+    db,
+    dbUtils,
+    dbPath
+};
+
+// If run directly, just create tables and exit
+if (require.main === module) {
+    console.log('🗄️ Database initialization completed');
+    console.log(`📍 Database location: ${dbPath}`);
+    
+    setTimeout(() => {
+        db.close((err) => {
+            if (err) {
+                console.error('Error closing database:', err.message);
+            } else {
+                console.log('✅ Database connection closed');
+            }
+        });
+    }, 1000);
+}

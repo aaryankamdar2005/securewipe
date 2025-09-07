@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "log_info": {
+    "created": "2025-09-07T10:00:00Z",
+    "description": "SecureWipe SIH Demo Transparency Log",
+    "purpose": "Public audit trail for certificate verification",
+    "team": "CodeCrafters",
+    "sih_ps": "SIH25070"
+  },
+  "entries": [
+    {
+      "index": 0,
+      "timestamp": "2025-09-07T10:00:00Z",
+      "event": "LOG_INITIALIZED",
+      "certificate_hash": null,
+      "device_type": null,
+      "method": null,
+      "merkle_root": "genesis_block_hash",
+      "demo": true
+    }
+  ],
+  "statistics": {
+    "total_certificates": 0,
+    "devices_by_type": {},
+    "methods_used": {},
+    "nist_categories": {
+      "Purge": 0,
+      "Clear": 0
+    }
+  },
+  "merkle_tree": {
+    "current_root": "genesis_block_hash",
+    "tree_size": 1,
+    "last_updated": "2025-09-07T10:00:00Z"
+  }
+}

@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureWipe - SIH 2025 Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .safety-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .safety-notice h3 {
+            color: #856404;
+            margin-bottom: 5px;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #1a73e8;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .drive-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .drive-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .drive-item:hover {
+            border-color: #1a73e8;
+            transform: scale(1.02);
+        }
+        
+        .drive-item.selected {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1a73e8, #28a745);
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-safe { background: #28a745; }
+        .status-warning { background: #ffc107; }
+        .status-danger { background: #dc3545; }
+        
+        .certificate-result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .hidden { display: none !important; }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .pulsing { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔒 SecureWipe</h1>
+            <div class="subtitle">Secure Data Wiping for Trustworthy IT Asset Recycling</div>
+            <div style="font-size: 14px; color: #666;">
+                Smart India Hackathon 2025 | Problem Statement: SIH25070 | Team: CodeCrafters
+            </div>
+            
+            <div class="safety-notice">
+                <h3>🔒 SAFE DEMO MODE</h3>
+                <p>This demonstration uses simulation and VM testing only. No real drives will be harmed.</p>
+            </div>
+        </div>
+
+        <!-- Drive Detection -->
+        <div class="card">
+            <h3>1️⃣ Drive Detection</h3>
+            <p>Detect storage devices available for secure wiping</p>
+            
+            <div>
+                <label>Detection Mode:</label>
+                <select id="detectionMode" style="margin-left: 10px; padding: 8px;">
+                    <option value="simulation">Simulation (100% Safe)</option>
+                    <option value="vm-safe">VM Safe Testing</option>
+                </select>
+                <button class="btn" onclick="detectDrives()">🔍 Detect Drives</button>
+            </div>
+            
+            <div id="drivesList" class="drive-list"></div>
+            
+            <div id="driveDetails" class="hidden">
+                <h4>Selected Drive Details:</h4>
+                <div id="selectedDriveInfo"></div>
+            </div>
+        </div>
+
+        <!-- Wipe Operation -->
+        <div class="card">
+            <h3>2️⃣ Secure Wipe Operation</h3>
+            <p>NIST SP 800-88 compliant data erasure</p>
+            
+            <div>
+                <button id="startWipeBtn" class="btn btn-danger" onclick="startWipe()" disabled>
+                    🧹 Start Secure Wipe
+                </button>
+                <button id="emergencyStopBtn" class="btn" onclick="emergencyStop()" disabled>
+                    ⛔ Emergency Stop
+                </button>
+            </div>
+            
+            <div id="progressContainer" class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill">0%</div>
+                </div>
+                <div id="progressDetails" style="margin-top: 10px; font-size: 14px; color: #666;"></div>
+                <div id="phaseDescription" style="margin-top: 5px; font-style: italic;"></div>
+            </div>
+            
+            <div id="wipeLog" class="log-container hidden">
+                <div id="logContent"></div>
+            </div>
+        </div>
+
+        <!-- Certificate Generation -->
+        <div class="card">
+            <h3>3️⃣ Digital Certificate</h3>
+            <p>Tamper-proof, cryptographically signed wipe certificate</p>
+            
+            <div id="certificateResult" class="certificate-result">
+                <h4>✅ Certificate Generated Successfully!</h4>
+                <div id="certificateDetails"></div>
+                
+                <div class="qr-code">
+                    <div id="qrCodeContainer"></div>
+                    <p>Scan QR code for mobile verification</p>
+                </div>
+                
+                <div>
+                    <button class="btn btn-success" onclick="downloadCertificate('json')">📋 Download JSON</button>
+                    <button class="btn btn-success" onclick="downloadCertificate('pdf')">📄 Download PDF</button>
+                    <button class="btn" onclick="verifyCertificate()">🔍 Verify Certificate</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="card">
+            <h3>📊 Demo Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalWipes">0</div>
+                    <div>Devices Wiped (Demo)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCerts">0</div>
+                    <div>Certificates Issued</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="dataErased">0</div>
+                    <div>GB Erased (Simulated)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₹50,000 Cr</div>
+                    <div>Market Potential</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let selectedDrive = null;
+        let currentWipe = null;
+        let ws = null;
+        let stats = {
+            totalWipes: 0,
+            totalCerts: 0,
+            dataErased: 0
+        };
+
+        // Initialize WebSocket connection
+        function initWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            ws = new WebSocket(`${protocol}//${window.location.host}`);
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                handleWebSocketMessage(data);
+            };
+            
+            ws.onopen = function() {
+                addLog('🔗 Connected to SecureWipe backend');
+            };
+            
+            ws.onerror = function() {
+                addLog('❌ WebSocket connection failed - using polling fallback');
+            };
+        }
+
+        function handleWebSocketMessage(data) {
+            switch(data.type) {
+                case 'wipe_started':
+                    addLog(`🚀 Wipe started: ${data.session.method.name}`);
+                    break;
+                case 'wipe_progress':
+                    updateProgress(data.session);
+                    break;
+                case 'wipe_completed':
+                    handleWipeCompleted(data.session);
+                    break;
+            }
+        }
+
+        // Drive detection
+        async function detectDrives() {
+            const mode = document.getElementById('detectionMode').value;
+            addLog(`🔍 Detecting drives in ${mode} mode...`);
+            
+            try {
+                const response = await fetch(`/api/drives?mode=${mode}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayDrives(result.drives);
+                    addLog(`✅ Found ${result.drives.length} drives`);
+                } else {
+                    addLog(`❌ Drive detection failed: ${result.error}`);
+                }
+            } catch (error) {
+                addLog(`❌ Error: ${error.message}`);
+            }
+        }
+
+        function displayDrives(drives) {
+            const drivesList = document.getElementById('drivesList');
+            drivesList.innerHTML = '';
+            
+            drives.forEach(drive => {
+                const driveElement = document.createElement('div');
+                driveElement.className = 'drive-item';
+                driveElement.onclick = () => selectDrive(drive);
+                
+                const statusClass = drive.safe_for_testing ? 'status-safe' : 'status-warning';
+                const safetyText = drive.is_simulation ? 'SIMULATION' : 
+                                  drive.safe_for_testing ? 'VM SAFE' : 'UNSAFE';
+                
+                driveElement.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4>${drive.model}</h4>
+                        <span class="status-indicator ${statusClass}"></span>
+                    </div>
+                    <div><strong>ID:</strong> ${drive.id}</div>
+                    <div><strong>Size:</strong> ${formatBytes(drive.size)}</div>
+                    <div><strong>Type:</strong> ${drive.type}</div>
+                    <div><strong>Method:</strong> ${drive.recommended_method}</div>
+                    <div><strong>NIST:</strong> ${drive.nist_category}</div>
+                    <div><strong>Safety:</strong> ${safetyText}</div>
+                    ${drive.estimated_time_minutes ? `<div><strong>Est. Time:</strong> ${drive.estimated_time_minutes} min</div>` : ''}
+                `;
+                
+                drivesList.appendChild(driveElement);
+            });
+        }
+
+        function selectDrive(drive) {
+            selectedDrive = drive;
+            
+            // Update UI
+            document.querySelectorAll('.drive-item').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            // Show drive details
+            const detailsDiv = document.getElementById('driveDetails');
+            const infoDiv = document.getElementById('selectedDriveInfo');
+            
+            infoDiv.innerHTML = `
+                <p><strong>Model:</strong> ${drive.model}</p>
+                <p><strong>Serial:</strong> ${drive.serial}</p>
+                <p><strong>Recommended Method:</strong> ${drive.recommended_method}</p>
+                <p><strong>NIST Category:</strong> ${drive.nist_category}</p>
+                <p><strong>Safety Status:</strong> ${drive.is_simulation ? 'Pure Simulation' : drive.safe_for_testing ? 'VM Safe Testing' : 'Not Safe'}</p>
+            `;
+            
+            detailsDiv.classList.remove('hidden');
+            
+            // Enable wipe button
+            document.getElementById('startWipeBtn').disabled = false;
+            
+            addLog(`📋 Selected drive: ${drive.model} (${drive.id})`);
+        }
+
+        // Wipe operations
+           // Wipe operations
+        async function startWipe() {
+            if (!selectedDrive) {
+                alert('Please select a drive first');
+                return;
+            }
+            
+            if (!confirm(`Are you sure you want to wipe ${selectedDrive.model}? This action cannot be undone.\n\n⚠️ DEMO MODE: No real drives will be harmed.`)) {
+                return;
+            }
+            
+            addLog(`🚀 Starting secure wipe of ${selectedDrive.model}`);
+            
+            try {
+                const response = await fetch('/api/wipe/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        drive_id: selectedDrive.id,
+                        method: 'auto',
+                        operator: 'sih_demo'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentWipe = result.wipe_session;
+                    startWipeUI();
+                    addLog(`✅ Wipe started: ${currentWipe.id}`);
+                } else {
+                    addLog(`❌ Wipe failed to start: ${result.error}`);
+                }
+            } catch (error) {
+                addLog(`❌ Error starting wipe: ${error.message}`);
+            }
+        }
+
+        function startWipeUI() {
+            document.getElementById('startWipeBtn').disabled = true;
+            document.getElementById('emergencyStopBtn').disabled = false;
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('wipeLog').classList.remove('hidden');
+            
+            // Start progress polling if WebSocket unavailable
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                pollWipeProgress();
+            }
+        }
+
+        async function pollWipeProgress() {
+            if (!currentWipe) return;
+            
+            try {
+                const response = await fetch(`/api/wipe/status/${currentWipe.id}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    updateProgress(result.wipe_session);
+                    
+                    if (result.wipe_session.status === 'completed') {
+                        handleWipeCompleted(result.wipe_session);
+                        return;
+                    }
+                    
+                    // Continue polling
+                    if (result.wipe_session.status === 'running') {
+                        setTimeout(pollWipeProgress, 2000);
+                    }
+                }
+            } catch (error) {
+                addLog(`❌ Error polling progress: ${error.message}`);
+            }
+        }
+
+        function updateProgress(wipeSession) {
+            const progressFill = document.getElementById('progressFill');
+            const progressDetails = document.getElementById('progressDetails');
+            const phaseDescription = document.getElementById('phaseDescription');
+            
+            progressFill.style.width = `${wipeSession.progress}%`;
+            progressFill.textContent = `${Math.round(wipeSession.progress)}%`;
+            
+            progressDetails.innerHTML = `
+                Status: ${wipeSession.status} | 
+                Method: ${wipeSession.method.name} | 
+                Duration: ${Math.round((Date.now() - new Date(wipeSession.start_time)) / 1000)}s
+            `;
+            
+            if (wipeSession.phase_description) {
+                phaseDescription.textContent = `Current Phase: ${wipeSession.phase_description}`;
+            }
+            
+            addLog(`📊 Progress: ${Math.round(wipeSession.progress)}% - ${wipeSession.current_phase || 'running'}`);
+        }
+
+        async function handleWipeCompleted(wipeSession) {
+            addLog(`🎉 Wipe completed successfully!`);
+            
+            document.getElementById('startWipeBtn').disabled = false;
+            document.getElementById('emergencyStopBtn').disabled = true;
+            
+            // Update stats
+            stats.totalWipes++;
+            stats.dataErased += Math.round(selectedDrive.size / (1024**3));
+            updateStatsDisplay();
+            
+            // Generate certificate
+            await generateCertificate(wipeSession);
+        }
+
+        async function generateCertificate(wipeSession) {
+            addLog(`📜 Generating certificate...`);
+            
+            try {
+                const response = await fetch('/api/certificates/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        wipe_session_id: wipeSession.id,
+                        privacy_mode: false
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayCertificate(result.certificate_info);
+                    stats.totalCerts++;
+                    updateStatsDisplay();
+                    addLog(`✅ Certificate generated: ${result.certificate_info.id}`);
+                } else {
+                    addLog(`❌ Certificate generation failed: ${result.error}`);
+                }
+            } catch (error) {
+                addLog(`❌ Error generating certificate: ${error.message}`);
+            }
+        }
+
+        function displayCertificate(certInfo) {
+            const resultDiv = document.getElementById('certificateResult');
+            const detailsDiv = document.getElementById('certificateDetails');
+            const qrDiv = document.getElementById('qrCodeContainer');
+            
+            detailsDiv.innerHTML = `
+                <p><strong>Certificate ID:</strong> ${certInfo.id}</p>
+                <p><strong>Device:</strong> ${certInfo.certificate.device.model}</p>
+                <p><strong>Method:</strong> ${certInfo.certificate.wipe.method.name}</p>
+                <p><strong>NIST Category:</strong> ${certInfo.certificate.wipe.method.nist_category}</p>
+                <p><strong>Issued:</strong> ${new Date(certInfo.certificate.metadata.issued_at).toLocaleString()}</p>
+                <p><strong>Hash:</strong> ${certInfo.certificate.cert_hash.substring(0, 32)}...</p>
+            `;
+            
+            // Generate QR code
+            if (typeof QRCode !== 'undefined') {
+                QRCode.toCanvas(qrDiv, certInfo.qr_data, { width: 200 }, function(error) {
+                    if (error) {
+                        qrDiv.innerHTML = '<p>QR generation failed</p>';
+                    }
+                });
+            } else {
+                qrDiv.innerHTML = `<div style="width:200px;height:200px;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;">QR Code<br>${certInfo.id.substring(0,8)}</div>`;
+            }
+            
+            resultDiv.style.display = 'block';
+            
+            // Store for download
+            window.currentCertificate = certInfo;
+        }
+
+        async function emergencyStop() {
+            if (!currentWipe) return;
+            
+            addLog(`⛔ Emergency stop requested`);
+            
+            try {
+                const response = await fetch(`/api/wipe/stop/${currentWipe.id}`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                addLog(result.success ? '✅ Wipe stopped safely' : '❌ Stop failed');
+            } catch (error) {
+                addLog(`❌ Error stopping wipe: ${error.message}`);
+            }
+        }
+
+        // Certificate operations
+        function downloadCertificate(format) {
+            if (!window.currentCertificate) {
+                alert('No certificate available');
+                return;
+            }
+            
+            const url = window.currentCertificate.download_urls[format];
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `securewipe-certificate-${window.currentCertificate.id}.${format}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            addLog(`📥 Downloaded certificate as ${format.toUpperCase()}`);
+        }
+
+        async function verifyCertificate() {
+            if (!window.currentCertificate) {
+                alert('No certificate to verify');
+                return;
+            }
+            
+            addLog(`🔍 Verifying certificate...`);
+            
+            try {
+                const response = await fetch(`/api/verify/${window.currentCertificate.id}`);
+                const result = await response.json();
+                
+                if (result.valid) {
+                    addLog(`✅ Certificate verification: VALID`);
+                    alert('✅ Certificate is cryptographically valid!');
+                } else {
+                    addLog(`❌ Certificate verification: INVALID`);
+                    alert('❌ Certificate verification failed!');
+                }
+            } catch (error) {
+                addLog(`❌ Verification error: ${error.message}`);
+            }
+        }
+
+        // Utility functions
+        function addLog(message) {
+            const logContent = document.getElementById('logContent');
+            const timestamp = new Date().toLocaleTimeString();
+            logContent.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logContent.scrollTop = logContent.scrollHeight;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('totalWipes').textContent = stats.totalWipes;
+            document.getElementById('totalCerts').textContent = stats.totalCerts;
+            document.getElementById('dataErased').textContent = stats.dataErased;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initWebSocket();
+            addLog('🚀 SecureWipe SIH Demo initialized');
+            addLog('🔒 SAFETY: Running in simulation mode - no real drives at risk');
+            
+            // Auto-detect drives on load
+            setTimeout(detectDrives, 1000);
+        });
+    </script>
+    
+    <!-- QR Code Library -->
+    <!-- At the bottom of dashboard.html, replace the QR script section with: -->
+
+<!-- QR Code Library from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+<!-- Fallback if CDN fails -->
+<script>
+// Simple fallback if CDN doesn't load
+if (typeof QRCode === 'undefined') {
+    console.log('QR Code CDN failed, using fallback');
+    window.QRCode = {
+        toCanvas: function(element, text, options, callback) {
+            element.innerHTML = `
+                <div style="
+                    width: ${options?.width || 200}px; 
+                    height: ${options?.width || 200}px; 
+                    border: 2px dashed #1a73e8; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center;
+                    background: #f8f9fa;
+                    flex-direction: column;
+                    font-family: 'Google Sans', sans-serif;
+                    border-radius: 8px;
+                ">
+                    <div style="font-size: 32px; margin-bottom: 12px;">📱</div>
+                    <div style="font-size: 14px; color: #1a73e8; font-weight: 500;">QR Code</div>
+                    <div style="font-size: 10px; color: #666; margin-top: 8px; text-align: center; padding: 0 20px;">
+                        Certificate: ${text.substring(0, 20)}...
+                    </div>
+                </svg>
+            `;
+            if (callback) callback(null);
+        }
+    };
+}
+</script>
+
+</body>
+</html>

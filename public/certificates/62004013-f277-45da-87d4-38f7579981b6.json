@@ -1,0 +1,131 @@
+{
+  "id": "62004013-f277-45da-87d4-38f7579981b6",
+  "schema_version": "1.2-SIH2025",
+  "standard": "NIST SP 800-88 Rev. 1",
+  "demo_info": {
+    "event": "Smart India Hackathon 2025",
+    "problem_statement": "SIH25070 - Secure Data Wiping for IT Asset Recycling",
+    "team": "CodeCrafters",
+    "safety_mode": true,
+    "disclaimer": "Generated in safe simulation mode for demonstration purposes"
+  },
+  "device": {
+    "type": "DUMMY_ENTERPRISE_SSD",
+    "model": "Enterprise SSD 1TB (DUMMY - REAL FILES)",
+    "serial": "DUMMY-DUMMY_ENTERPRISE_SSD-1757252914462",
+    "capacity_bytes": 524288000,
+    "capacity_human": "500 MB",
+    "rotation_rate": 0,
+    "privacy_mode": false,
+    "is_simulation": false,
+    "is_vm_drive": false
+  },
+  "wipe": {
+    "session_id": "ede3f344-5f91-42b2-9a6f-0a2822c73a40",
+    "method": {
+      "name": "Dummy Drive Multi-Pass Wipe",
+      "type": "dummy_drive_multi-pass_wipe",
+      "nist_category": "Clear",
+      "description": "3-pass wipe: zeros, ones, random data",
+      "effectiveness": "100% (for dummy files)",
+      "commands": [],
+      "safe_simulation": false
+    },
+    "timing": {
+      "start_time_utc": "2025-09-07T13:48:55.528Z",
+      "end_time_utc": "2025-09-07T13:49:09.971Z",
+      "duration_seconds": 14,
+      "duration_human": "14 seconds"
+    },
+    "verification": {
+      "drive_id": "dummy_enterprise_ssd",
+      "method": "multi_pass",
+      "start_time": "2025-09-07T13:48:55.538Z",
+      "files_processed": 5,
+      "bytes_processed": 64296960,
+      "total_files": 5,
+      "total_bytes": 21432320,
+      "verification_samples": [
+        {
+          "file": "personal_documents.txt",
+          "sample_size": 1024,
+          "final_pass_completed": true,
+          "verification_passed": true,
+          "pattern_check": "multi_pass_verified"
+        },
+        {
+          "file": "financial_records.csv",
+          "sample_size": 1024,
+          "final_pass_completed": true,
+          "verification_passed": true,
+          "pattern_check": "multi_pass_verified"
+        },
+        {
+          "file": "employee_database.json",
+          "sample_size": 1024,
+          "final_pass_completed": true,
+          "verification_passed": true,
+          "pattern_check": "multi_pass_verified"
+        },
+        {
+          "file": "system_logs.log",
+          "sample_size": 1024,
+          "final_pass_completed": true,
+          "verification_passed": true,
+          "pattern_check": "multi_pass_verified"
+        },
+        {
+          "file": "large_binary_file.dat",
+          "sample_size": 1024,
+          "final_pass_completed": true,
+          "verification_passed": true,
+          "pattern_check": "multi_pass_verified"
+        }
+      ],
+      "current_file": "large_binary_file.dat",
+      "phase": "completed",
+      "current_pass": "Writing random data",
+      "end_time": "2025-09-07T13:49:09.966Z",
+      "duration_seconds": 14.428
+    },
+    "operator": "test_user"
+  },
+  "host": {
+    "platform": "win32",
+    "wipeos_version": "SecureWipe SIH Demo v1.0.0",
+    "node_version": "v22.17.1",
+    "timestamp": "2025-09-07T13:53:31.806Z",
+    "safety_mode": true
+  },
+  "location": {
+    "country": "IN",
+    "region": "SIH Demo Environment",
+    "coordinates": null
+  },
+  "compliance": {
+    "nist_sp_800_88": true,
+    "category": "Clear",
+    "confidence_level": "High (95%+)",
+    "standards_met": [
+      "NIST SP 800-88",
+      "ISO 27040"
+    ],
+    "demo_simulation": false
+  },
+  "metadata": {
+    "issued_by": "SecureWipe SIH Demo Certificate Authority",
+    "issued_at": "2025-09-07T13:53:31.806Z",
+    "expires_at": null,
+    "certificate_version": "1.0-SIH2025",
+    "transparency_committed": true,
+    "demo_certificate": true
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "value": "6752df4cb57efcf2cbe826b13b2076371ea39e8e97593171248dd8ee4ee8da5763132f8b459861a61076bcade2632c60169442b7ebb1de3fb89e0b9f826c920e",
+    "public_key": "61716700365194006f46c04ce5b024eea32e4390c6cabf9f137c5cb2dd59d911",
+    "signed_at": "2025-09-07T13:53:31.848Z"
+  },
+  "cert_hash": "ac7b62473b378a22b871020b7217335c61f9aa0ab28f093d2f373a4a696978ed",
+  "sih_demo": true
+}

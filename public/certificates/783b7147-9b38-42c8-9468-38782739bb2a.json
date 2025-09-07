@@ -1,0 +1,153 @@
+{
+  "id": "783b7147-9b38-42c8-9468-38782739bb2a",
+  "schema_version": "1.2-SIH2025",
+  "standard": "NIST SP 800-88 Rev. 1",
+  "demo_info": {
+    "event": "Smart India Hackathon 2025",
+    "problem_statement": "SIH25070 - Secure Data Wiping for IT Asset Recycling",
+    "team": "CodeCrafters",
+    "safety_mode": true,
+    "disclaimer": "Generated in safe simulation mode for demonstration purposes"
+  },
+  "device": {
+    "type": "NVMe_SIMULATION",
+    "model": "Samsung SSD 970 EVO Plus (SIMULATION)",
+    "serial": "SIM-S6S2NS0T123456",
+    "firmware": "4B2QGXA7-SIM",
+    "capacity_bytes": 1000204886016,
+    "capacity_human": "931.51 GB",
+    "bus": "PCIe 3.0 x4 (Simulated)",
+    "rotation_rate": 0,
+    "privacy_mode": false,
+    "is_simulation": true,
+    "is_vm_drive": false
+  },
+  "wipe": {
+    "session_id": "7a9b1b10-ba6d-43ab-8264-d6d5b389a999",
+    "method": {
+      "name": "NVMe Sanitize Crypto Erase",
+      "type": "nvme_sanitize_crypto_erase",
+      "nist_category": "Purge",
+      "effectiveness": "100%",
+      "commands": [
+        {
+          "command": "nvme id-ctrl /dev/nvme0",
+          "phase": "drive_identification",
+          "executed_at": "2025-09-07T07:39:08.049Z",
+          "simulated": true
+        },
+        {
+          "command": "nvme smart-log /dev/nvme0",
+          "phase": "drive_identification",
+          "executed_at": "2025-09-07T07:39:08.858Z",
+          "simulated": true
+        },
+        {
+          "command": "nvme id-ctrl /dev/nvme0 | grep -i sanitize",
+          "phase": "security_freeze_check",
+          "executed_at": "2025-09-07T07:39:12.091Z",
+          "simulated": true
+        },
+        {
+          "command": "nvme sanitize /dev/nvme0 --sanact=1 --owpass=0",
+          "phase": "sanitize_start",
+          "executed_at": "2025-09-07T07:39:16.928Z",
+          "simulated": true
+        },
+        {
+          "command": "nvme sanitize-log /dev/nvme0",
+          "phase": "progress_monitoring",
+          "executed_at": "2025-09-07T07:39:51.862Z",
+          "simulated": true
+        },
+        {
+          "command": "nvme smart-log /dev/nvme0",
+          "phase": "verification",
+          "executed_at": "2025-09-07T07:40:02.456Z",
+          "simulated": true
+        },
+        {
+          "command": "dd if=/dev/nvme0 bs=4096 count=1000 | hexdump",
+          "phase": "verification",
+          "executed_at": "2025-09-07T07:40:03.266Z",
+          "simulated": true
+        }
+      ],
+      "safe_simulation": true
+    },
+    "timing": {
+      "start_time_utc": "2025-09-07T07:39:07.200Z",
+      "end_time_utc": "2025-09-07T07:40:08.171Z",
+      "duration_seconds": 61,
+      "duration_human": "1 minutes 1 seconds"
+    },
+    "verification": {
+      "timestamp": "2025-09-07T07:40:08.172Z",
+      "method_executed": "NVMe Sanitize Crypto Erase",
+      "total_commands_executed": 7,
+      "phases_completed": 5,
+      "nist_compliance": true,
+      "verification_passed": true,
+      "safety_mode": true,
+      "simulation_results": true,
+      "nvme_sanitize": {
+        "sanitize_status": "No sanitize operation in progress",
+        "completion_estimate": "100%",
+        "crypto_erase_executed": true,
+        "sanitize_log_entries": 11,
+        "temperature_max": 58,
+        "note": "SIMULATION DATA ONLY"
+      },
+      "smart_data": {
+        "power_on_hours": 7922,
+        "power_cycles": 519,
+        "temperature": 44,
+        "health_status": "PASSED",
+        "wear_leveling_count": 42,
+        "available_spare": 92,
+        "media_errors": 2,
+        "data_integrity_hash": "a28cb7fbf56a916bd54f9b325f3d5f0e8f7610305b6ba08c3431e5c1ec63ac27",
+        "note": "SIMULATION DATA ONLY"
+      }
+    },
+    "operator": "sih_demo"
+  },
+  "host": {
+    "platform": "win32",
+    "wipeos_version": "SecureWipe SIH Demo v1.0.0",
+    "node_version": "v22.17.1",
+    "timestamp": "2025-09-07T09:39:01.567Z",
+    "safety_mode": true
+  },
+  "location": {
+    "country": "IN",
+    "region": "SIH Demo Environment",
+    "coordinates": null
+  },
+  "compliance": {
+    "nist_sp_800_88": true,
+    "category": "Purge",
+    "confidence_level": "Very High (99.9%+)",
+    "standards_met": [
+      "NIST SP 800-88",
+      "ISO 27040"
+    ],
+    "demo_simulation": true
+  },
+  "metadata": {
+    "issued_by": "SecureWipe SIH Demo Certificate Authority",
+    "issued_at": "2025-09-07T09:39:01.567Z",
+    "expires_at": null,
+    "certificate_version": "1.0-SIH2025",
+    "transparency_committed": true,
+    "demo_certificate": true
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "value": "1cbc4a3ae604ed16bba1ec93f7627d39e649aa6f652ee74d32f3c658abf18e8d0bd24c0d7ef80da286efbf9e266fb492f38cc3c739e29dcfab2758fc2fbf220c",
+    "public_key": "61716700365194006f46c04ce5b024eea32e4390c6cabf9f137c5cb2dd59d911",
+    "signed_at": "2025-09-07T09:39:01.573Z"
+  },
+  "cert_hash": "9f84444241576d3b3d5b158339e30992fa9cbcc262d2924d962b142d4feabfed",
+  "sih_demo": true
+}
